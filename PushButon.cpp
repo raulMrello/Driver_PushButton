@@ -27,7 +27,7 @@ static const char* _MODULE_ = "[PushBtn].......";
 //------------------------------------------------------------------------------------
 PushButton::PushButton(PinName32 btn, uint32_t id, LogicLevel level, PinMode mode, uint32_t filter_us, bool defdbg) : _defdbg(defdbg) {
     // Crea objeto
-	DEBUG_TRACE_I(_EXPR_, _MODULE_, "Creando PushButton en pin %d", btn);
+	DEBUG_TRACE_I(_EXPR_, _MODULE_, "Creando PushButton en pin %ld", btn);
 	_iin = new InterruptIn((PinName)btn);
 	MBED_ASSERT(_iin);
 	_iin->mode(mode);
@@ -63,7 +63,7 @@ PushButton::PushButton(PinName32 btn, uint32_t id, LogicLevel level, PinMode mod
     _tick_hold = new RtosTimer(callback(this, &PushButton::holdTickCallback), osTimerPeriodic, "BtnTmrHold");
     MBED_ASSERT(_tick_hold);
 	#endif
-    sprintf(_th_name,"pushb_%x", (uint32_t)this);
+    sprintf(_th_name,"pushb_%ld", (uint32_t)this);
     _th = new Thread(osPriorityNormal, OS_STACK_SIZE, NULL, _th_name);
     MBED_ASSERT(_th);
     _th->start(callback(this, &PushButton::_task));
