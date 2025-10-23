@@ -4,13 +4,13 @@
  *  Created on: Sep 2017
  *      Author: raulMrello
  *
- *	PushButton es el módulo encargado de gestionar los eventos generados por un pulsador asociado a un GPIO de entrada
- *  Podrá generar eventos de pulsación "Press", de mantenimiento "Hold" y de liberación "Release", para los que proporcionará
+ *	PushButton es el mï¿½dulo encargado de gestionar los eventos generados por un pulsador asociado a un GPIO de entrada
+ *  Podrï¿½ generar eventos de pulsaciï¿½n "Press", de mantenimiento "Hold" y de liberaciï¿½n "Release", para los que proporcionarï¿½
  *  una callback.
- *  Puesto que es un módulo que responde a eventos hardware, no tendrá asociado un hilo de ejecución de propio y deberá ser
- *  el módulo controlador, el que se encargue de procesar las callbacks asociadas a los eventos de pulsación.
+ *  Puesto que es un mï¿½dulo que responde a eventos hardware, no tendrï¿½ asociado un hilo de ejecuciï¿½n de propio y deberï¿½ ser
+ *  el mï¿½dulo controlador, el que se encargue de procesar las callbacks asociadas a los eventos de pulsaciï¿½n.
  */
- 
+
 #ifndef __PushButton__H
 #define __PushButton__H
 
@@ -20,7 +20,7 @@
 #endif
 
 
-   
+
 class PushButton {
   public:
 	static const uint32_t GlitchFilterTimeoutUs = 500000;    /// Por defecto 20ms de timeout antiglitch desde el cambio de nivel
@@ -29,49 +29,49 @@ class PushButton {
         PressIsLowLevel,
         PressIsHighLevel
     };
-    
+
 	/** Constructor y Destructor por defecto */
     PushButton(PinName32 btn, uint32_t id, LogicLevel level, PinMode mode, uint32_t filter_us = GlitchFilterTimeoutUs, bool defdbg = false);
     ~PushButton();
-  
-  
-	/** Instala callback para procesar los eventos de pulsación. La callback
-	 *  se ejecutará en contexto de tarea
+
+
+	/** Instala callback para procesar los eventos de pulsaciï¿½n. La callback
+	 *  se ejecutarï¿½ en contexto de tarea
      *  @param pressCb Callback a instalar
      */
     void enablePressEvents(Callback<void(uint32_t)>pressCb);
     void enablePressEvents(Callback<void()>pressCb);
-  
-    
+
+
 	/** Instala callback para procesar los eventos de mantenimiento. La callback
-	 *  se ejecutará en contexto de tarea
+	 *  se ejecutarï¿½ en contexto de tarea
      *  @param holdCb Callback a instalar
-     *  @param millis Milisegundos tras los que se genera el evento periódico
+     *  @param millis Milisegundos tras los que se genera el evento periï¿½dico
      */
     void enableHoldEvents(Callback<void(uint32_t)>holdCb, uint32_t millis);
     void enableHoldEvents(Callback<void()>holdCb, uint32_t millis);
 
-    
-	/** Instala callback para procesar los eventos de liberación. La callback
-	 *  se ejecutará en contexto de tarea
+
+	/** Instala callback para procesar los eventos de liberaciï¿½n. La callback
+	 *  se ejecutarï¿½ en contexto de tarea
      *  @param releaseCb Callback a instalar
      */
     void enableReleaseEvents(Callback<void(uint32_t)>releaseCb);
     void enableReleaseEvents(Callback<void()>releaseCb);
-  
-  
+
+
 	/** disablePressEvents
-     *  Desinstala callback para procesar los eventos de pulsación
+     *  Desinstala callback para procesar los eventos de pulsaciï¿½n
      */
     void disablePressEvents();
-  
+
 	/** disableHoldEvents
      *  Desinstala callback para procesar los eventos de mantenimiento
      */
     void disableHoldEvents();
-  
+
 	/** disableReleaseEvents
-     *  Desinstala callback para procesar los eventos de liberación
+     *  Desinstala callback para procesar los eventos de liberaciï¿½n
      */
     void disableReleaseEvents();
 
@@ -89,26 +89,28 @@ class PushButton {
 
   private:
 
+    static const uint32_t OSStackSize = 1850;      /// Tamanyo de pila del hilo de control
+
     /** Eventos de teclado */
     static const uint32_t EvRise 	= (1<<0);
     static const uint32_t EvFall 	= (1<<1);
 
     uint32_t _filter_timeout_us;
     InterruptIn* _iin;						/// InterruptIn asociada
-    LogicLevel _level;                      /// Nivel lógico
-    Callback<void(uint32_t)> _pressCb;      /// Callback para notificar eventos de pulsación
-    Callback<void()> 		 _pressCb2;     /// Callback para notificar eventos de pulsación
+    LogicLevel _level;                      /// Nivel lï¿½gico
+    Callback<void(uint32_t)> _pressCb;      /// Callback para notificar eventos de pulsaciï¿½n
+    Callback<void()> 		 _pressCb2;     /// Callback para notificar eventos de pulsaciï¿½n
     Callback<void(uint32_t)> _holdCb;       /// Callback para notificar eventos de mantenimiento
     Callback<void()> 		 _holdCb2;      /// Callback para notificar eventos de mantenimiento
-    Callback<void(uint32_t)> _releaseCb;    /// Callback para notificar eventos de liberación
-    Callback<void()> 		 _releaseCb2;   /// Callback para notificar eventos de liberación
+    Callback<void(uint32_t)> _releaseCb;    /// Callback para notificar eventos de liberaciï¿½n
+    Callback<void()> 		 _releaseCb2;   /// Callback para notificar eventos de liberaciï¿½n
     RtosTimer* _tick_filt;
     RtosTimer* _tick_hold;
-    bool _hold_running;						/// flag para indicar si el timer hold está en curso
+    bool _hold_running;						/// flag para indicar si el timer hold estï¿½ en curso
     uint32_t _hold_us;                      /// Microsegundos entre eventos hold
     uint32_t _id;                           /// Identificador del pulsador
-    bool _defdbg;							/// Flag para activar las trazas de depuración por defecto
-    uint8_t _curr_value;					/// Valor recien leído del InterruptIn
+    bool _defdbg;							/// Flag para activar las trazas de depuraciï¿½n por defecto
+    uint8_t _curr_value;					/// Valor recien leï¿½do del InterruptIn
     bool _endis_gfilt;						/// Flag de control del filtro anti-glitch
     Thread* _th;							/// Controlador del hilo
     char _th_name[24];
@@ -117,24 +119,24 @@ class PushButton {
      *  ISR para procesar eventos de cambio de nivel
      */
     void isrRiseCallback();
-    
+
 	/** isrFallCallback
      *  ISR para procesar eventos de cambio de nivel
      */
     void isrFallCallback();
-  
+
 	/** gpioFilterCallback
-     *  ISR para procesar eventos de temporización tras filtrado de glitches en cambios de nivel
+     *  ISR para procesar eventos de temporizaciï¿½n tras filtrado de glitches en cambios de nivel
      */
     void gpioFilterCallback();
-  
+
 	/** tickCallback
-     *  ISR para procesar eventos de temporización
+     *  ISR para procesar eventos de temporizaciï¿½n
      */
     void holdTickCallback();
 
 	/** enableRiseFallCallbacks
-     *  Ajsuta las callbacks en función del nivel lógico actual
+     *  Ajsuta las callbacks en funciï¿½n del nivel lï¿½gico actual
      */
     void enableRiseFallCallbacks();
 
@@ -143,13 +145,11 @@ class PushButton {
      * Hilo de control
      */
     void _task();
-  
+
 };
-     
+
 
 
 #endif /*__PushButton__H */
 
 /**** END OF FILE ****/
-
-

@@ -39,7 +39,7 @@ PushButton::PushButton(PinName32 btn, uint32_t id, LogicLevel level, PinMode mod
     _hold_running = false;
     _endis_gfilt = true;
     _filter_timeout_us = filter_us;
-    
+
     // Desactiva las callbacks de notificaci�n
     DEBUG_TRACE_I(_EXPR_, _MODULE_, "Desactivando callbacks");
     _pressCb = (Callback<void(uint32_t)>) NULL;
@@ -309,4 +309,3 @@ void PushButton::enableRiseFallCallbacks(){
 		_iin->rise(callback(this, &PushButton::isrRiseCallback));
 	}
 }
-
