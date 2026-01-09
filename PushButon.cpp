@@ -64,7 +64,7 @@ PushButton::PushButton(PinName32 btn, uint32_t id, LogicLevel level, PinMode mod
     MBED_ASSERT(_tick_hold);
 	#endif
     sprintf(_th_name,"pushb_%x", (uint32_t)this);
-    _th = new Thread(osPriorityNormal, OS_STACK_SIZE, NULL, _th_name);
+    _th = new Thread(osPriorityNormal, OS_STACK_SIZE-1000, NULL, _th_name);
     MBED_ASSERT(_th);
     _th->start(callback(this, &PushButton::_task));
 
